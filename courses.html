@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Courses | GoldenVoyage</title>
+
+<style>
+
+/* ===== GLOBAL ===== */
+body{
+  margin:0;
+  font-family:'Roboto', sans-serif;
+  background:linear-gradient(135deg,#050505,#111);
+  color:#fff;
+}
+
+/* ===== HEADER ===== */
+header{
+  text-align:center;
+  padding:3rem 1rem;
+}
+
+header h1{
+  color:#d4af37;
+  font-size:2.5rem;
+  text-shadow:0 0 15px rgba(255,215,0,0.4);
+}
+
+header p{
+  color:#bbb;
+}
+
+/* ===== COURSE GRID ===== */
+.courses{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2rem;
+  padding:3rem;
+}
+
+/* ===== CARD ===== */
+.card{
+  background:#111;
+  border:2px solid #d4af37;
+  border-radius:20px;
+  overflow:hidden;
+  transition:0.4s;
+  box-shadow:0 0 10px rgba(212,175,55,0.4);
+  position:relative;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:
+    0 0 25px rgba(212,175,55,0.8),
+    0 0 50px rgba(255,215,0,0.5);
+}
+
+/* IMAGE */
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+
+/* CONTENT */
+.card-content{
+  padding:1.5rem;
+}
+
+.card h3{
+  color:#ffd700;
+}
+
+.card p{
+  color:#ccc;
+  font-size:0.9rem;
+  margin:10px 0;
+}
+
+/* PRICE */
+.price{
+  color:#d4af37;
+  font-weight:bold;
+  margin:10px 0;
+}
+
+/* BUTTON */
+.btn{
+  display:inline-block;
+  padding:10px 20px;
+  border-radius:30px;
+  border:2px solid #d4af37;
+  color:#ffd700;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.btn:hover{
+  background:#ffd700;
+  color:#111;
+  box-shadow:0 0 15px #ffd700;
+}
+
+/* BADGE */
+.badge{
+  position:absolute;
+  top:10px;
+  left:10px;
+  background:#d4af37;
+  color:#111;
+  padding:5px 10px;
+  border-radius:10px;
+  font-size:0.8rem;
+  font-weight:bold;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .courses{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:600px){
+  .courses{
+    grid-template-columns:1fr;
+    padding:1.5rem;
+  }
+
+  header h1{
+    font-size:2rem;
+  }
+}
+.filters{
+  text-align:center;
+  margin-bottom:2rem;
+}
+
+.filters button{
+  margin:5px;
+  padding:10px 20px;
+  border:2px solid #d4af37;
+  border-radius:25px;
+  background:transparent;
+  color:#ffd700;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.filters button:hover{
+  background:#ffd700;
+  color:#111;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+  <h1>Our Premium Courses</h1>
+  <div class="filters">
+  <button>All</button>
+  <button>UPSC</button>
+  <button>JEE</button>
+  <button>NEET</button>
+  <button>SSC</button>
+</div>
+  <p>Choose the best course to achieve your dream career</p>
+</header>
+
+<!-- COURSES -->
+<section class="courses">
+
+  <!-- COURSE 1 -->
+  <div class="card">
+    <div class="badge">Popular</div>
+    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644">
+    <div class="card-content">
+      <h3>UPSC Foundation</h3>
+      <p>Complete preparation for beginners with NCERT + basics.</p>
+      <div class="price">₹25,000</div>
+      <a href="#" class="btn">Enroll Now</a>
+    </div>
+  </div>
+
+  <!-- COURSE 2 -->
+  <div class="card">
+    <div class="badge">Advanced</div>
+    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b">
+    <div class="card-content">
+      <h3>UPSC Advanced</h3>
+      <p>For serious aspirants with full GS + test series.</p>
+      <div class="price">₹45,000</div>
+      <a href="#" class="btn">Enroll Now</a>
+    </div>
+  </div>
+
+  <!-- COURSE 3 -->
+  <div class="card">
+    <div class="badge">Crash</div>
+    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40">
+    <div class="card-content">
+      <h3>Crash Course</h3>
+      <p>Revision + important topics before exam.</p>
+      <div class="price">₹15,000</div>
+      <a href="#" class="btn">Enroll Now</a>
+    </div>
+  </div>
+
+  <!-- COURSE 4 -->
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6">
+    <div class="card-content">
+      <h3>Optional Subjects</h3>
+      <p>Specialized coaching for optional subjects.</p>
+      <div class="price">₹30,000</div>
+      <a href="#" class="btn">Enroll Now</a>
+    </div>
+  </div>
+
+  <!-- COURSE 5 -->
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173">
+    <div class="card-content">
+      <h3>Interview Guidance</h3>
+      <p>Mock interviews + personality development.</p>
+      <div class="price">₹10,000</div>
+      <a href="#" class="btn">Enroll Now</a>
+    </div>
+  </div>
+
+  <!-- COURSE 6 -->
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0">
+    <div class="card-content">
+      <h3>Test Series</h3>
+      <p>Full length tests with detailed analysis.</p>
+      <div class="price">₹8,000</div>
+      <a href="#" class="btn">Enroll Now</a>
+    </div>
+  </div>
+  <div class="card">
+  <div class="badge">JEE</div>
+  <img src="https://images.unsplash.com/photo-1581090700227-1e8b2c1d9f1c">
+  <div class="card-content">
+    <h3>JEE Foundation</h3>
+    <p>Physics, Chemistry, Maths complete preparation.</p>
+    <div class="price">₹35,000</div>
+    <a href="#" class="btn">Enroll Now</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="badge">JEE Advanced</div>
+  <img src="https://images.unsplash.com/photo-1584697964190-a4c7b4c4df1c">
+  <div class="card-content">
+    <h3>JEE Advanced Batch</h3>
+    <p>Advanced level problem solving & mock tests.</p>
+    <div class="price">₹50,000</div>
+    <a href="#" class="btn">Enroll Now</a>
+  </div>
+</div>
+<div class="card">
+  <div class="badge">NEET</div>
+  <img src="https://images.unsplash.com/photo-1581091012184-7f1eae07b5b4">
+  <div class="card-content">
+    <h3>NEET Foundation</h3>
+    <p>Biology + Physics + Chemistry full course.</p>
+    <div class="price">₹30,000</div>
+    <a href="#" class="btn">Enroll Now</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="badge">NEET Crash</div>
+  <img src="https://images.unsplash.com/photo-1588776814546-ec7e6d88c2a5">
+  <div class="card-content">
+    <h3>NEET Crash Course</h3>
+    <p>Quick revision + important questions.</p>
+    <div class="price">₹15,000</div>
+    <a href="#" class="btn">Enroll Now</a>
+  </div>
+</div>
+<div class="card">
+  <div class="badge">SSC</div>
+  <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b">
+  <div class="card-content">
+    <h3>SSC CGL Course</h3>
+    <p>Complete preparation for SSC CGL exam.</p>
+    <div class="price">₹20,000</div>
+    <a href="#" class="btn">Enroll Now</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="badge">SSC CHSL</div>
+  <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f">
+  <div class="card-content">
+    <h3>SSC CHSL Course</h3>
+    <p>Focused preparation for SSC CHSL.</p>
+    <div class="price">₹18,000</div>
+    <a href="#" class="btn">Enroll Now</a>
+  </div>
+</div>
+
+</section>
+
+</body>
+</html>

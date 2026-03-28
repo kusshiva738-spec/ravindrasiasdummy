@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Series | GoldenVoyage</title>
+
+<style>
+
+/* ===== GLOBAL ===== */
+body{
+  margin:0;
+  font-family:'Roboto', sans-serif;
+  background:linear-gradient(135deg,#050505,#111);
+  color:#fff;
+}
+
+/* ===== HEADER ===== */
+header{
+  text-align:center;
+  padding:3rem 1rem;
+}
+
+header h1{
+  color:#d4af37;
+  font-size:2.5rem;
+  text-shadow:0 0 15px rgba(255,215,0,0.4);
+}
+
+header p{
+  color:#bbb;
+}
+
+/* ===== FILTER BUTTONS ===== */
+.filters{
+  text-align:center;
+  margin-bottom:2rem;
+}
+
+.filters button{
+  margin:5px;
+  padding:10px 20px;
+  border:2px solid #d4af37;
+  border-radius:25px;
+  background:transparent;
+  color:#ffd700;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.filters button:hover{
+  background:#ffd700;
+  color:#111;
+}
+
+/* ===== GRID ===== */
+.tests{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2rem;
+  padding:2rem;
+}
+
+/* ===== CARD ===== */
+.test-card{
+  background:#111;
+  border:2px solid #d4af37;
+  border-radius:20px;
+  padding:1.5rem;
+  transition:0.4s;
+  box-shadow:0 0 10px rgba(212,175,55,0.4);
+}
+
+.test-card:hover{
+  transform:translateY(-10px);
+  box-shadow:
+    0 0 25px rgba(212,175,55,0.8),
+    0 0 50px rgba(255,215,0,0.5);
+}
+
+/* TITLE */
+.test-card h3{
+  color:#ffd700;
+}
+
+/* DETAILS */
+.test-card p{
+  color:#ccc;
+  font-size:0.9rem;
+  margin:10px 0;
+}
+
+/* TAG */
+.tag{
+  display:inline-block;
+  background:#d4af37;
+  color:#111;
+  padding:5px 10px;
+  border-radius:10px;
+  font-size:0.8rem;
+  font-weight:bold;
+}
+
+/* PRICE */
+.price{
+  margin:10px 0;
+  color:#d4af37;
+  font-weight:bold;
+}
+
+/* BUTTON */
+.btn{
+  display:inline-block;
+  padding:10px 20px;
+  border-radius:30px;
+  border:2px solid #d4af37;
+  color:#ffd700;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.btn:hover{
+  background:#ffd700;
+  color:#111;
+  box-shadow:0 0 15px #ffd700;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .tests{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:600px){
+  .tests{
+    grid-template-columns:1fr;
+  }
+
+  header h1{
+    font-size:2rem;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+  <h1>Test Series</h1>
+  <p>Practice like a topper and crack UPSC with confidence</p>
+</header>
+
+<!-- FILTERS -->
+<div class="filters">
+  <button>All</button>
+  <button>Prelims</button>
+  <button>Mains</button>
+  <button>Optional</button>
+</div>
+
+<!-- TEST SERIES -->
+<section class="tests">
+
+  <!-- TEST 1 -->
+  <div class="test-card">
+    <span class="tag">Prelims</span>
+    <h3>Prelims Full Test Series</h3>
+    <p>Complete mock tests with real exam pattern.</p>
+    <div class="price">₹5,000</div>
+    <a href="#" class="btn">Enroll Now</a>
+  </div>
+
+  <!-- TEST 2 -->
+  <div class="test-card">
+    <span class="tag">Mains</span>
+    <h3>Mains Answer Writing</h3>
+    <p>Daily answer writing with expert feedback.</p>
+    <div class="price">₹7,000</div>
+    <a href="#" class="btn">Enroll Now</a>
+  </div>
+
+  <!-- TEST 3 -->
+  <div class="test-card">
+    <span class="tag">Prelims</span>
+    <h3>Prelims Topic Tests</h3>
+    <p>Subject-wise tests for better preparation.</p>
+    <div class="price">₹3,000</div>
+    <a href="#" class="btn">Enroll Now</a>
+  </div>
+
+  <!-- TEST 4 -->
+  <div class="test-card">
+    <span class="tag">Optional</span>
+    <h3>Optional Subject Tests</h3>
+    <p>Specialized tests for optional subjects.</p>
+    <div class="price">₹6,000</div>
+    <a href="#" class="btn">Enroll Now</a>
+  </div>
+
+  <!-- TEST 5 -->
+  <div class="test-card">
+    <span class="tag">Mains</span>
+    <h3>Essay Test Series</h3>
+    <p>Weekly essay practice with evaluation.</p>
+    <div class="price">₹4,000</div>
+    <a href="#" class="btn">Enroll Now</a>
+  </div>
+
+  <!-- TEST 6 -->
+  <div class="test-card">
+    <span class="tag">Combo</span>
+    <h3>Prelims + Mains Combo</h3>
+    <p>Complete test package for full preparation.</p>
+    <div class="price">₹10,000</div>
+    <a href="#" class="btn">Enroll Now</a>
+  </div>
+
+</section>
+
+</body>
+</html>

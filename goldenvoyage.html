@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoldenVoyage</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ---------- GLOBAL ---------- */
+body{
+  margin:0;
+  font-family:'Roboto',sans-serif;
+  background:#0a0a0a;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* ---------- HEADER ---------- */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1rem 2rem;
+  background:#111;
+  border-bottom:2px solid #d4af37;
+}
+header h1{color:#d4af37; font-size:1.8rem;}
+nav a{
+  color:white;
+  margin-left:15px;
+  text-decoration:none;
+  font-weight:500;
+  display:flex;
+  align-items:center;
+  transition:0.3s;
+}
+nav a span{
+  margin-right:6px;
+  font-size:1.1rem;
+}
+nav a:hover{color:#ffd700;}
+
+/* ---------- HERO ---------- */
+/* ---------- HERO SECTION ---------- */
+/* ---------- HERO SECTION ---------- */
+/* ---------- HERO SECTION ---------- */
+.hero{
+  position: relative;
+  height: 90vh;
+  overflow: hidden;
+}
+
+.hero-slide{
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center center; /* ensures center focus */
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: 1.5s;
+}
+
+.hero-slide.active{
+  opacity: 1;
+}
+
+.hero-content{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  padding: 0 1rem;
+}
+
+.hero-content h2{
+  font-size: 3.5rem;
+  color: #d4af37;
+  line-height: 1.2;
+}
+
+.hero-content button{
+  padding: 12px 30px;
+  background: #d4af37;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+
+.hero-content button:hover{
+  background: #ffd700;
+  color: #111;
+  transform: scale(1.05);
+}
+
+/* ---------- RESPONSIVE MEDIA QUERIES ---------- */
+@media (max-width: 1024px) {
+  .hero-content h2{
+    font-size: 3rem;
+  }
+
+  .hero-content button{
+    padding: 10px 25px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero{
+    height: 80vh;
+  }
+
+  .hero-slide{
+    background-size: contain; /* ensures image fits without cropping */
+  }
+
+  .hero-content h2{
+    font-size: 2.5rem;
+  }
+
+  .hero-content button{
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero{
+    height: 70vh;
+  }
+
+  .hero-slide{
+    background-size: contain; /* mobile fix */
+  }
+
+  .hero-content h2{
+    font-size: 2rem;
+  }
+
+  .hero-content button{
+    padding: 8px 18px;
+    font-size: 0.85rem;
+  }
+}
+/* ---------- PARTICLES ---------- */
+#particles{
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index: -1;
+  pointer-events:none;
+}
+
+.particle{
+  position:absolute;
+  width:5px;
+  height:5px;
+  background: radial-gradient(circle, #ffd700, transparent);
+  border-radius:50%;
+  opacity:0.8;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0); opacity:0;}
+  50%{opacity:1;}
+  100%{transform:translateY(-100vh); opacity:0;}
+}
+
+/* ---------- CARDS ---------- */
+.cards{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:2rem;
+  padding:3rem;
+}
+.card{
+  border:2px solid #d4af37;
+  border-radius:20px;
+  overflow:hidden;
+  position:relative;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(212,175,55,0.6);
+  cursor: pointer;
+}
+.card video{ width:100%; height:200px; object-fit:cover;}
+
+.card:hover{
+  transform: translateY(-10px);
+  box-shadow: 0 0 25px rgba(212,175,55,0.9), 0 0 50px rgba(255,215,0,0.7);
+}
+
+.card h3{
+  position:absolute;
+  bottom:10px;
+  left:50%;
+  transform:translateX(-50%);
+  color:#ffd700;
+  background:rgba(0,0,0,0.5);
+  padding:5px 10px;
+  border-radius:10px;
+  font-weight:bold;
+  transition: all 0.3s ease;
+}
+
+.card:hover h3{
+  color:#111;
+  background:#d4af37;
+  box-shadow: 0 0 15px rgba(212,175,55,0.9), 0 0 25px rgba(255,215,0,0.7);
+}
+
+/* ---------- DESTINATIONS ---------- */
+.explore{
+  padding:3rem;
+}
+.explore h2{
+  text-align:center;
+  color:#d4af37;
+}
+.explore-container{
+  max-height:400px;
+  overflow-y:auto;
+}
+.explore-container::-webkit-scrollbar {
+  width: 5px;
+}
+.explore-container::-webkit-scrollbar-thumb {
+  background: #d4af37;
+  border-radius: 3px;
+}
+.explore-card{
+  border:2px solid #d4af37;
+  margin:1rem;
+  padding:10px;
+  text-align:center;
+  border-radius:15px;
+}
+.explore-card img{
+  width:90%;
+  height:250px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+/* ---------- ROBOT ---------- */
+.robot-wrapper{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  width:140px;
+  z-index:999;
+  cursor:pointer;
+}
+.robot-character{
+  width:100%;
+  animation:floatRobot 3s infinite ease-in-out;
+  filter: drop-shadow(0 0 15px #d4af37) drop-shadow(0 0 35px #ffd700) blur(0.1px);
+}
+@keyframes floatRobot{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-15px);}
+  100%{transform:translateY(0);}
+}
+
+/* ---------- CHATBOX ---------- */
+.chatbox{
+  position:fixed;
+  bottom:180px;
+  right:20px;
+  width:300px;
+  background:rgba(0,0,0,0.95);
+  border:2px solid #d4af37;
+  border-radius:15px;
+  display:none;
+  flex-direction:column;
+}
+.chat-header{
+  background:#d4af37;
+  color:black;
+  padding:10px;
+  display:flex;
+  justify-content:space-between;
+  font-weight:bold;
+  border-radius:10px 10px 0 0;
+}
+.chat-body{
+  height:200px;
+  overflow-y:auto;
+  padding:10px;
+}
+.bot{color:#ffd700; margin:5px 0;}
+.user{text-align:right; margin:5px 0;}
+.chat-input{
+  display:flex;
+  border-top:1px solid #d4af37;
+}
+.chat-input input{
+  flex:1;
+  padding:8px;
+  border:none;
+  outline:none;
+  border-radius:0 0 0 15px;
+}
+.chat-input button{
+  background:#d4af37;
+  border:none;
+  padding:8px 12px;
+  cursor:pointer;
+  border-radius:0 0 15px 0;
+}
+.welcome-message{
+  text-align:center;
+  padding:20px 0;
+  font-size:1.8rem;
+  color:#ffd700;
+  font-weight:bold;
+  min-height:40px;
+  letter-spacing:1px;
+  font-family:'Roboto', sans-serif;
+}
+/* ====== Relevant CSS ====== */
+.scene, .a3d { display: grid }
+
+.scene {
+	/* prevent scrollbars */
+	overflow: hidden;
+	/* for 3D look; smaller = more extreme effect */
+	perspective: 35em;
+	mask: /* lateral fade */
+		linear-gradient(90deg, 
+				#0000, red 20% 80%, #0000)
+}
+
+.a3d {
+	place-self: center /* middle align */;
+	/* don't flatten 3D transformed children 
+	 * of this parent having its own 3D transform */
+	transform-style: preserve-3d;
+	animation: ry 32s linear infinite
+}
+/* simplest y axis rotation */
+@keyframes ry { to { rotate: y 1turn } }
+
+.card1 {
+	/* base card width, you may change this */
+	--w: 17.5em;
+	/* compute base angle corresponding to a card */
+	--ba: 1turn/var(--n); /* in the future: sibling-count() */
+	grid-area: 1/ 1 /* stack in same one grid cell */;
+	width: var(--w);
+	aspect-ratio: 7/ 10;
+	object-fit: cover;
+	border-radius: 1.5em;
+	/* don't want to see back of cards in front of screen plane */
+	backface-visibility: hidden;
+	/* need to use a transform chain here, cannot use separate 
+	 * rotate & translate properties because they'd be applied 
+	 * in wrong order (translate, then rotate) for what we need */
+	transform: 
+		/* rotate around y axis; in the future: sibling-index() */
+		rotatey(calc(var(--i)*var(--ba)))
+		/* only after that translate along z axis with minus */
+		translatez(calc(-1*(.5*var(--w) + .5em)/tan(.5*var(--ba))))
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.a3d { animation-duration: 128s }
+}
+
+/* ====== General page prettifying and layout ====== */
+html, body { display: grid }
+
+html { height: 100% }
+
+body { background: #1f1e1d }
+
+/* ---------- FOOTER ---------- */
+footer{/* ---------- CONTACT SECTION ---------- */
+/* ---------- CONTACT SECTION COMPACT ---------- */
+.contact-section{
+  padding:2rem 2rem; /* top-bottom padding reduce */
+  text-align:center;
+  background: linear-gradient(135deg,#0a0a0a,#1a1a1a);
+}
+
+.contact-section h2{
+  font-size:2rem;   /* heading chhota kiya */
+  color:#d4af37;
+  margin-bottom:8px;
+  letter-spacing:2px;
+}
+
+.contact-sub{
+  font-size:1.2rem;  /* sub heading chhoti ki */
+  color:#ffd700;
+}
+
+.contact-desc{
+  color:#ccc;
+  margin-bottom:1.5rem;  /* spacing reduce ki */
+}
+
+/* LAYOUT */
+.contact-container{
+  display:flex;
+  justify-content:space-between;
+  gap:8rem;
+  flex-wrap:wrap;
+  margin-left: 250px;
+}
+
+/* FORM */
+.contact-form{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:10px;   /* input-textarea gap reduce kiya */
+}
+
+.contact-form input,
+.contact-form textarea{
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #d4af37;
+  background:#111;
+  color:white;
+  outline:none;
+}
+
+.contact-form textarea{
+  height:90px;   /* textarea height reduce kiya */
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus{
+  box-shadow:0 0 10px #d4af37;
+}
+
+/* CAPTCHA */
+.captcha{
+  background:#111;
+  border:1px solid #d4af37;
+  padding:6px;
+  width:100px;
+  margin:auto;
+  color:#ffd700;
+  letter-spacing:5px;
+}
+
+/* BUTTON */
+.contact-form button{
+  padding:10px;
+  border:none;
+  background:#d4af37;
+  color:#111;
+  border-radius:20px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.contact-form button:hover{
+  background:#ffd700;
+  transform:scale(1.05);
+  box-shadow:0 0 20px #ffd700;
+}
+
+/* INFO */
+.contact-info{
+  flex:1;
+  text-align:left;
+  color:#ddd;
+  font-size:1rem; /* info text size thoda chota kiya */
+}
+
+.contact-info p{
+  margin:10px 0;  /* spacing reduce ki */
+}
+
+/* Make phone / WhatsApp / email clickable link styled */
+.contact-info a{
+  color:#d4af37;          /* golden color */
+  text-decoration:none;    /* remove underline */
+  transition:0.3s;
+}
+
+.contact-info a:hover{
+  color:#ffd700;
+  text-shadow:0 0 10px #ffd700;
+}
+
+/* SOCIAL ICONS */
+.social-icons{
+  margin-top:15px; /* spacing reduce ki */
+}
+
+.social-icons span,
+.social-icons a svg{
+  margin-right:15px;
+  font-size:1.3rem; /* icon thoda chhota */
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.social-icons span:hover,
+.social-icons a svg:hover{
+  color:#ffd700;
+  fill:#ffd700;
+  text-shadow:0 0 10px #ffd700;
+  filter: drop-shadow(0 0 10px #ffd700);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .contact-container{
+    flex-direction:column;
+  }
+
+  .contact-form,
+  .contact-info{
+    width:100%;
+  }
+}
+  
+}
+/* ================= RESPONSIVE FIX ================= */
+
+/* NAVBAR FIX */
+@media (max-width: 900px){
+  header{
+    flex-direction: column;
+    align-items: flex-start;
+    gap:10px;
+  }
+
+  nav{
+    display:flex;
+    flex-wrap: wrap;
+  }
+
+  nav a{
+    margin:5px 10px;
+  }
+}
+
+/* HERO FIX */
+@media (max-width:768px){
+  .hero{
+    height:70vh;
+  }
+
+  .hero-content h2{
+    font-size:2rem;
+  }
+
+  .hero-content button{
+    padding:10px 20px;
+  }
+}
+
+/* CARDS GRID FIX */
+@media (max-width:1024px){
+  .cards{
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width:600px){
+  .cards{
+    grid-template-columns: 1fr;
+    padding:1.5rem;
+  }
+}
+
+/* EXPLORE FIX */
+@media (max-width:768px){
+  .explore{
+    padding:1.5rem;
+  }
+
+  .explore-card img{
+    height:180px;
+  }
+}
+
+/* CONTACT FIX (IMPORTANT) */
+@media (max-width:768px){
+  .contact-container{
+    margin-left:0 !important; /* biggest bug fix */
+    gap:2rem;
+  }
+
+  .contact-info{
+    text-align:center;
+  }
+}
+
+/* ROBOT FIX */
+@media (max-width:600px){
+  .robot-wrapper{
+    width:90px;
+    right:10px;
+    bottom:10px;
+  }
+
+  .chatbox{
+    width:90%;
+    right:5%;
+  }
+}
+
+/* 3D SCENE FIX */
+@media (max-width:768px){
+  .scene{
+    perspective: 20em;
+  }
+
+  .card1{
+    --w: 12em;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Ravindra’s IAS</h1>
+  <div class="welcome-message">
+  <span id="typewriter"></span>
+</div>
+ <nav style="display:flex; gap:1rem; background:#111; padding:1rem 2rem; border-bottom:2px solid #d4af37; box-shadow:0 2px 10px rgba(212,175,55,0.4);">
+  <a href="goldenvoyage.html" style="color:#ffd700; text-decoration:none; display:flex; align-items:center; gap:5px;">🏠 Home</a>
+  <a href="courses.html" style="color:#ffd700; text-decoration:none; display:flex; align-items:center; gap:5px;">📚 Courses</a>
+  <a href="offers.html" style="color:#ffd700; text-decoration:none; display:flex; align-items:center; gap:5px;">🎁 Offers</a>
+  <a href="testseries.html" style="color:#ffd700; text-decoration:none; display:flex; align-items:center; gap:5px;">📝 Test Series</a>
+  <a href="login.html" style="color:#ffd700; text-decoration:none; display:flex; align-items:center; gap:5px;">🔑 Login</a>
+  <a href="aboutus.html" style="color:#ffd700; text-decoration:none; display:flex; align-items:center; gap:5px;">ℹ️ About Us</a>
+</nav>
+</header>
+<!-- Navbar ke baad, hero se pehle -->
+
+
+<!-- HERO -->
+<section class="hero">
+  <div id="particles"></div>
+
+  <div class="hero-slide active" style="background-image:url('images/ravindra1.png');">
+    
+  </div>
+  <div class="hero-slide" style="background-image:url('images/ravindra2.png');"></div>
+
+  <div class="hero-content">
+    
+    <button>click here</button>
+  </div>
+</section>
+
+<!-- CARDS -->
+<!-- CARDS -->
+
+
+
+
+  <!-- COACHING FACILITIES CARDS -->
+<section class="cards">
+  <div class="card">
+    <video autoplay muted loop>
+      <source src="https://www.pexels.com/download/video/7989531/">
+    </video>
+    <h3>Classroom Sessions</h3>
+    
+  </div>
+  
+  <div class="card">
+    <video autoplay muted loop>
+      <source src="https://www.pexels.com/download/video/9198447/">
+    </video>
+    <h3>Library & Study Materials</h3>
+    
+  </div>
+  
+  <div class="card">
+    <video autoplay muted loop>
+      <source src="https://www.pexels.com/download/video/4494801/">
+    </video>
+    <h3>Online Courses</h3>
+    
+  </div>
+  
+  <div class="card">
+    <video autoplay muted loop>
+      <source src="https://www.pexels.com/download/video/6672301/">
+    </video>
+    <h3>Test Series & Evaluation</h3>
+
+  </div>
+  
+  <div class="card">
+    <video autoplay muted loop>
+      <source src="https://www.pexels.com/download/video/5676086/">
+    </video>
+    <h3>Interview Guidance</h3>
+    
+  </div>
+</section>
+
+<!-- MORE FACILITIES -->
+<section class="explore">
+  <h2>Our Facilities & Features</h2>
+  <div class="explore-container">
+    <div class="explore-card">
+      <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644">
+      <h3>Digital Classrooms</h3>
+      <p>Interactive smart boards and live teaching for better understanding.</p>
+    </div>
+    <div class="explore-card">
+      <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b">
+      <h3>Experienced Faculty</h3>
+      <p>Learn from top educators with years of UPSC training experience.</p>
+    </div>
+    <div class="explore-card">
+      <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40">
+      <h3>Comprehensive Notes</h3>
+      <p>Curated notes covering NCERT, GS, and optional subjects.</p>
+    </div>
+    <div class="explore-card">
+      <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6">
+      <h3>Motivational Seminars</h3>
+      <p>Regular workshops to boost morale and exam readiness.</p>
+    </div>
+    <div class="explore-card">
+      <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173">
+      <h3>Peer Learning</h3>
+      <p>Study groups and discussion forums to enhance learning.</p>
+    </div>
+    <div class="explore-card">
+      <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0">
+      <h3>Online Resources</h3>
+      <p>Access recorded lectures, PDFs, and test papers anytime.</p>
+    </div>
+  </div>
+</section>
+  
+
+<!-- ROBOT -->
+<div class="robot-wrapper" onclick="toggleChat()">
+  <img src="images/robot.png" class="robot-character" alt="robot">
+</div>
+
+<!-- CHAT -->
+<div class="chatbox" id="chatbox">
+  <div class="chat-header">
+    Ask Anything
+    <span onclick="toggleChat()" style="cursor:pointer;">✖</span>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <p class="bot">✨Hello, have a doubt?</p>
+  </div>
+  <div class="chat-input">
+    <input type="text" id="userInput" placeholder="Type destination...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+<div>
+ <div class="scene">
+              our Result
+		<div class="a3d" style="--n: 12">
+ 		<img class="card1" src="images/ravindra3.png" style="--i: 0" alt="image description"/>
+ 		<img class="card1" src="images/ravindra3.png" style="--i: 1" alt="image description"/>
+        <img class="card1" src="images/ravindra3.png" style="--i: 2" alt="image description"/>
+ 		<img class="card1" src="images/ravindra3.png" style="--i: 3" alt="image description"/>
+        <img class="card1" src="images/ravindra3.png" style="--i: 4" alt="image description"/>
+ 		<img class="card1" src="images/ravindra3.png" style="--i: 5" alt="image description"/>
+ 		<!-- the rest of the cards -->
+ 	</div>
+  </div>
+</div>
+<div>
+  
+</div>
+<footer>
+  <section class="contact-section">
+  <h2>CONTACT US</h2>
+  <p class="contact-sub">We’d ❤️ to help!</p>
+  <p class="contact-desc">
+    We love to create luxury experiences. Feel free to say hello!
+  </p>
+
+  <div class="contact-container">
+
+    <!-- LEFT FORM -->
+    <div class="contact-form">
+      <input type="text" placeholder="Your Name">
+      <input type="email" placeholder="Email">
+      <textarea placeholder="Message"></textarea>
+
+      <div class="captcha">A7DN</div>
+
+      <button>Send</button>
+    </div>
+
+    <!-- RIGHT INFO -->
+    <div class="contact-info">
+      <p>📍Ravindra's IAS Institute<br>Gwalior, India</p>
+      <!-- WhatsApp clickable link -->
+      <p>📞 <a href="https://wa.me/918815386801" target="_blank">+91 8815386801</a></p>
+      <p>✉️ contact@Ravindrasias.com</p>
+
+      <div class="social-icons">
+        <span>🌐</span>
+        <span>💼</span>
+        <span>🐦</span>
+        <span>📞</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+</footer>
+
+
+
+<!-- Existing HTML content jaise hero, cards, etc. -->
+
+<!-- Link your JS file at the very end -->
+<script src="script.js"></script>
+</body>
+</html>

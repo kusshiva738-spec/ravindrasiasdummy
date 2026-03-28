@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | Ravindra IAS</title>
+
+<style>
+
+/* ===== GLOBAL ===== */
+body{
+  margin:0;
+  font-family:'Roboto', sans-serif;
+  background:linear-gradient(135deg,#050505,#111);
+  color:#fff;
+}
+
+/* ===== HEADER ===== */
+header{
+  text-align:center;
+  padding:3rem 1rem;
+}
+
+header h1{
+  color:#d4af37;
+  font-size:2.5rem;
+  text-shadow:0 0 15px rgba(255,215,0,0.4);
+}
+
+header p{
+  color:#bbb;
+}
+
+/* ===== SECTION ===== */
+.section{
+  padding:4rem 5%;
+}
+
+/* FLEX */
+.flex{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:3rem;
+  flex-wrap:wrap;
+}
+
+/* IMAGE */
+.image-box img{
+  width:100%;
+  max-width:350px;
+  border-radius:15px;
+  border:2px solid #d4af37;
+  box-shadow:0 0 25px rgba(212,175,55,0.5);
+  transition:0.4s;
+}
+
+.image-box img:hover{
+  transform:scale(1.05);
+}
+
+/* TEXT */
+.text-box{
+  flex:1;
+}
+
+.text-box p{
+  color:#ccc;
+  line-height:1.8;
+  margin-bottom:1.2rem;
+}
+
+/* TITLE */
+.small-title{
+  color:#d4af37;
+  font-size:1rem;
+  letter-spacing:2px;
+}
+
+.main-title{
+  font-size:2.8rem;
+  margin:10px 0;
+}
+
+/* DIRECTOR */
+.director-name{
+  color:#d4af37;
+  font-weight:bold;
+  margin-top:10px;
+}
+
+.director-role{
+  color:#aaa;
+  font-size:0.9rem;
+}
+
+/* ===== STATS ===== */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:2rem;
+  text-align:center;
+  padding:3rem 5%;
+}
+
+.stat{
+  border:2px solid #d4af37;
+  padding:1.5rem;
+  border-radius:15px;
+  box-shadow:0 0 15px rgba(212,175,55,0.4);
+}
+
+.stat h2{
+  color:#ffd700;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .stats{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:600px){
+  .flex{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .main-title{
+    font-size:2rem;
+  }
+
+  .stats{
+    grid-template-columns:1fr;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>About Us</h1>
+  <p>Welcome to Ravindra’s IAS Institute (Since 2013)</p>
+</header>
+
+
+
+
+<!-- SECTION 2 -->
+<section class="section">
+  <div class="flex">
+
+    <div class="text-box">
+      <div class="small-title">ABOUT US</div>
+      <h2 class="main-title">Welcome to Ravindra’s IAS Institute</h2>
+
+      <p>
+        Dear Aspirants, welcome to Ravindra’s IAS Institute, your trusted partner in the journey of civil services preparation.
+      </p>
+
+      <p>
+        Since our beginning in 2013, we have consistently delivered top results by combining expert guidance with innovative teaching methods.
+      </p>
+
+      <p>
+        Our institute is committed to building strong foundations and helping students achieve their dreams of becoming IAS officers.
+      </p>
+    </div>
+
+    <div class="image-box">
+      <img src="image2.jpg">
+      <div class="director-name">Ravindra Singh Jadon</div>
+      <div class="director-role">Director, Ravindra IAS</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stat">
+    <h2>10+</h2>
+    <p>Years Experience</p>
+  </div>
+
+  <div class="stat">
+    <h2>5000+</h2>
+    <p>Students Trained</p>
+  </div>
+
+  <div class="stat">
+    <h2>100+</h2>
+    <p>Selections</p>
+  </div>
+
+  <div class="stat">
+    <h2>50+</h2>
+    <p>Expert Faculty</p>
+  </div>
+</section>
+
+</body>
+</html>
